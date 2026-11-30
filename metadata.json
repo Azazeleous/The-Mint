@@ -1,0 +1,7 @@
+{
+  "name": "CRYPTIC Sovereign Core & Mining Engine",
+  "description": "Source-grounded extensible model, consensus runtime, four-lane mining engine, and provenance trust explorer.",
+  "permissions": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
