@@ -1,0 +1,19 @@
+{
+  "schema": "cryptic.universal-mining.v1",
+  "status": "ported_to_the_mint_review_branch",
+  "domains": [
+    "knowledge",
+    "repository",
+    "data",
+    "digital_asset",
+    "computational",
+    "infrastructure"
+  ],
+  "implementation": "src/mining/universal.py",
+  "tests": "tests/test_universal_mining.py",
+  "read_only_adapters_required": true,
+  "receipt_sink_required_for_persistence": true,
+  "preserve_duplicate_observations": true,
+  "do_not_collect_secrets": true,
+  "max_observations_per_run": 1000
+}
