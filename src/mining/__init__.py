@@ -32,7 +32,7 @@ from .symplectic import (
     verify_symplectic_schedule,
 )
 
-__all__ = [
+from .universal import (\n    UNIVERSAL_MINING_DOMAINS,\n    DiscoveryBatch,\n    DiscoveryRecord,\n    MiningSource,\n    UniversalMiningEngine,\n    UniversalMiningError,\n    correlate_records,\n)\n\n__all__ = [
     "Candidate",
     "ScanResult",
     "double_sha256",
@@ -67,4 +67,11 @@ __all__ = [
     "leapfrog_step",
     "phase_space_parameters",
     "verify_symplectic_schedule",
+    "UNIVERSAL_MINING_DOMAINS",
+    "DiscoveryBatch",
+    "DiscoveryRecord",
+    "MiningSource",
+    "UniversalMiningEngine",
+    "UniversalMiningError",
+    "correlate_records",
 ]
