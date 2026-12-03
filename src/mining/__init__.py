@@ -68,3 +68,23 @@ __all__ = [
     "phase_space_parameters",
     "verify_symplectic_schedule",
 ]
+
+from .universal import (
+    UNIVERSAL_MINING_DOMAINS,
+    DiscoveryBatch,
+    DiscoveryRecord,
+    MiningSource,
+    UniversalMiningEngine,
+    UniversalMiningError,
+    correlate_records,
+)
+
+__all__ += [
+    "UNIVERSAL_MINING_DOMAINS",
+    "DiscoveryBatch",
+    "DiscoveryRecord",
+    "MiningSource",
+    "UniversalMiningEngine",
+    "UniversalMiningError",
+    "correlate_records",
+]
