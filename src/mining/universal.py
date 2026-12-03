@@ -25,6 +25,9 @@ DOMAINS = (
     "computational",
     "infrastructure",
 )
+
+# Public package compatibility alias used by src.mining.__init__.
+UNIVERSAL_MINING_DOMAINS = DOMAINS
 DEFAULT_LIMIT = 100
 MAX_LIMIT = 1000
 MAX_RECORD_BYTES = 262_144
