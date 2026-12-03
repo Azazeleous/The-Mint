@@ -53,3 +53,8 @@ Production-gate adapters are available for signed GOD decisions, independent HTT
 ## Universal Mining
 
 This repository now carries the CRYPTIC six-domain, bounded read-only discovery engine. It coordinates knowledge, repository, data, digital-asset, computational, and infrastructure adapters; preserves duplicate observations; hashes correlation edges; and uses an injected receipt sink for durable evidence. See `docs/UNIVERSAL_MINING_ENGINE_V1.md` and `configs/universal-mining-manifest.json`. Live adapters remain opt-in and must be independently verified.
+
+
+## Riemannian Field Model
+
+The repository also carries the CRYPTIC 3D positive-definite Riemannian reference model: metric validation, Christoffel symbols, bounded RK4 geodesics and exponential maps, Gaussian-sine scalar fields, the Laplace–Beltrami operator, an elliptic field-equation residual, and deterministic multi-resolution coordinate hashing. See `docs/RIEMANNIAN_FIELD_MODEL_V1.md` and `configs/riemannian-field-model-v1.json`. General curved-manifold logarithm maps, Lorentzian dynamics, parallel transport, and trained neural hash encodings remain explicitly out of scope.
