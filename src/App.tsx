@@ -32,12 +32,14 @@ import RiemannianFieldPanel from './components/RiemannianFieldPanel';
 import WilsonPipelinePanel from './components/WilsonPipelinePanel';
 import VrpRubikPanel from './components/VrpRubikPanel';
 import NexusMeshPanel from './components/NexusMeshPanel';
+import OsmosisInsightPanel from './components/OsmosisInsightPanel';
 
 type TabId =
   | 'mint_masterwork'
   | 'overview'
   | 'coinbase_rail'
   | 'universal_mining'
+  | 'osmosis'
   | 'riemannian'
   | 'wilson_bip39'
   | 'vrp_rubik'
@@ -67,6 +69,7 @@ const NAV_GROUPS: NavGroup[] = [
     heading: 'Integrated Engines',
     items: [
       { id: 'universal_mining', label: 'Universal Mining', icon: Search },
+      { id: 'osmosis', label: 'OSMOSIS Insight Network', icon: Sparkles },
       { id: 'riemannian', label: 'Riemannian & Dynamics', icon: Compass },
       { id: 'wilson_bip39', label: 'Wilson NFKD / BIP-39', icon: Binary },
       { id: 'vrp_rubik', label: 'VRP & 64×64 Rubik', icon: Grid },
@@ -424,6 +427,7 @@ export default function App() {
             )}
 
             {activeTab === 'universal_mining' && <UniversalMiningPanel />}
+            {activeTab === 'osmosis' && <OsmosisInsightPanel />}
             {activeTab === 'riemannian' && <RiemannianFieldPanel />}
             {activeTab === 'wilson_bip39' && <WilsonPipelinePanel />}
             {activeTab === 'vrp_rubik' && <VrpRubikPanel />}
