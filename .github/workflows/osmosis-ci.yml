@@ -1,0 +1,19 @@
+name: OSMOSIS TypeScript conformance
+on:
+  push:
+    branches:
+      - "osmosis/**"
+  pull_request:
+    branches: [main]
+jobs:
+  osmosis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Type-check and build
+        run: bun run build
+      - name: Run OSMOSIS tests
+        run: bun run test:osmosis
