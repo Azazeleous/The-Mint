@@ -111,7 +111,7 @@ export async function buildOsmosisBundle(inputs: OsmosisSourceInput[], createdAt
     if (members.size<2) continue;
     const [relation,value] = key.split('|') as [OsmosisEdge['relation'],string];
     const card_ids = Array.from(members).sort();
-    const material = {schema:'cryptic.osmosis.commonality-edge.v1',relation,value,card_ids};
+    const material = {schema:'cryptic.osmosis.commonality-edge.v1' as const,relation,value,card_ids};
     edges.push({...material,edge_id:await digest(canonical(material)),status:'candidate_relationship'});
   }
   const unsigned = {
