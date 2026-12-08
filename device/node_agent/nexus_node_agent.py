@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEXUS device node agent: explicit enrollment + signed heartbeat. Python 3.10+, stdlib only."""
+"""NEXUS worker node agent: signed heartbeat only; gateway owns enrollment. Python 3.10+, stdlib only."""
 from __future__ import annotations
 import argparse
 import hashlib
