@@ -53,7 +53,7 @@ This is opt-in and requires Termux:Boot to be installed and launched once. After
 
 Example environment file (replace values locally; never commit this file):
 
-    NEXUS_MESH_URL=http://127.0.0.1:8787
+    NEXUS_MESH_URL=https://YOUR_HOME_GATEWAY_TAILNET_NAME
     NEXUS_NODE_ID=node-samsung-a15
     NEXUS_NODE_TOKEN=REPLACE_WITH_PER_DEVICE_CREDENTIAL
     NEXUS_REPOSITORY=Azazeleous/The-Mint
@@ -66,4 +66,4 @@ Install the launcher after cloning this repository:
     chmod +x device/node_agent/termux-boot.sh
     ln -sf "$PWD/device/node_agent/termux-boot.sh" ~/.termux/boot/90-nexus-node
 
-The launcher starts periodic heartbeats only when the environment file exists and contains all required values. It does not enroll the device, install updates, enable GPS/Bluetooth, create a VPN, or alter tethering. Android background execution and battery optimization may still suspend the process; inspect ~/.nexus/logs/node-agent.log when diagnosing.
+Replace the tailnet hostname with the actual HTTPS name of the home gateway. The launcher starts periodic heartbeats only when the environment file exists and contains all required values. It does not enroll the device, install updates, enable GPS/Bluetooth, create a VPN, or alter tethering. Android background execution and battery optimization may still suspend the process; inspect ~/.nexus/logs/node-agent.log when diagnosing.
