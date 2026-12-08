@@ -67,3 +67,19 @@ Install the launcher after cloning this repository:
     ln -sf "$PWD/device/node_agent/termux-boot.sh" ~/.termux/boot/90-nexus-node
 
 Replace the tailnet hostname with the actual HTTPS name of the home gateway. The launcher starts periodic heartbeats only when the environment file exists and contains all required values. It does not enroll the device, install updates, enable GPS/Bluetooth, create a VPN, or alter tethering. Android background execution and battery optimization may still suspend the process; inspect ~/.nexus/logs/node-agent.log when diagnosing.
+
+
+## Example: enroll the Samsung from the home gateway
+
+Run this on the gateway host, not on the phone. Replace device metadata if the device differs:
+
+    python /opt/cryptic/integrations/neutronality/enroll_node.py \
+      --node-id node-samsung-a15 \
+      --device-name "Samsung Galaxy A15" \
+      --platform android-termux \
+      --architecture aarch64 \
+      --repository Azazeleous/The-Mint \
+      --capability mesh.heartbeat \
+      --capability mesh.mobile
+
+The gateway CLI reads its protected local API token file and writes the one-time device credential to ~/.nexus/enrollments/node-samsung-a15.json with mode 0600. Transfer that file to the phone using an authenticated local channel, then set NEXUS_NODE_TOKEN from its credential field in the phone's app-private node.env. Delete the transfer copy after provisioning. Do not copy the gateway's api.token file to the phone.
