@@ -45,3 +45,25 @@ Enrollment prints a one-time credential to the terminal. Capture it securely, th
 - `POST /v1/nodes/revoke` revokes a node credential.
 - Heartbeats expire after 180 seconds and become STALE.
 - Each node has its own credential and monotonically increasing server-side heartbeat sequence.
+
+
+## Android / Termux boot integration
+
+This is opt-in and requires Termux:Boot to be installed and launched once. After explicit operator enrollment, store the node environment in the Termux app-private home directory at ~/.config/nexus/node.env with mode 0600. Do not commit it or paste credentials into shell history.
+
+Example environment file (replace values locally; never commit this file):
+
+    NEXUS_MESH_URL=http://127.0.0.1:8787
+    NEXUS_NODE_ID=node-samsung-a15
+    NEXUS_NODE_TOKEN=REPLACE_WITH_PER_DEVICE_CREDENTIAL
+    NEXUS_REPOSITORY=Azazeleous/The-Mint
+
+Install the launcher after cloning this repository:
+
+    mkdir -p ~/.termux/boot ~/.config/nexus
+    chmod 700 ~/.config/nexus
+    chmod 600 ~/.config/nexus/node.env
+    chmod +x device/node_agent/termux-boot.sh
+    ln -sf "$PWD/device/node_agent/termux-boot.sh" ~/.termux/boot/90-nexus-node
+
+The launcher starts periodic heartbeats only when the environment file exists and contains all required values. It does not enroll the device, install updates, enable GPS/Bluetooth, create a VPN, or alter tethering. Android background execution and battery optimization may still suspend the process; inspect ~/.nexus/logs/node-agent.log when diagnosing.
