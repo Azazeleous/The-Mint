@@ -27,6 +27,12 @@ class NodeAgentTests(unittest.TestCase):
         self.assertNotIn("mac_address", data)
         self.assertNotIn("ip_address", data)
 
+    def test_software_revision_override_is_reported(self):
+        with patch.dict(os.environ, {"NEXUS_SOFTWARE_REVISION": "a" * 40, "NEXUS_REPOSITORY": "owner/repo"}):
+            data = agent.device_metadata()
+            self.assertEqual(data["software_revision"], "a" * 40)
+            self.assertEqual(data["repository"], "owner/repo")
+
     def test_remote_mesh_requires_https(self):
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             agent.validate_base_url("http://mesh.example")
