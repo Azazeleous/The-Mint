@@ -19,7 +19,7 @@ Set these environment variables:
 - `NEXUS_NODE_TOKEN`: per-device credential provisioned by the gateway operator, supplied from the OS secret store.
 - `NEXUS_NODE_CAPABILITIES`: optional comma-separated capability declarations. Capabilities are labels, not permission grants.
 - `NEXUS_REPOSITORY`: optional `owner/repository` label for the checked-out project. Default: `Azazeleous/The-Mint`.
-- `NEXUS_SOFTWARE_REVISION`: optional explicit commit hash override; otherwise the agent reads the local Git HEAD.
+- `NEXUS_SOFTWARE_REVISION`: optional explicit commit hash override; otherwise the agent reads the local Git HEAD. GitHub ZIP downloads have no .git metadata, so set this to the exact commit SHA shown for the downloaded archive.
 
 ## Enroll from the gateway
 
