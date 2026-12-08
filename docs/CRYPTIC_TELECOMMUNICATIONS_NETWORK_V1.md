@@ -41,6 +41,7 @@ Provide a sovereign, multi-device communications fabric connecting home infrastr
 
 - Prefer WireGuard or Tailscale for authenticated remote access to the home network. Keep the NEXUS service bound to loopback or private LAN; use a VPN/TLS tunnel for remote API access.
 - A home exit node lets a mobile device route its internet traffic through the home internet connection. This is the straightforward away-from-home use case.
+- The reverse direction is possible through an explicitly advertised Android exit node: the home server or another authorized tailnet device selects the Samsung as its exit node, thereby using the phone's current uplink. This is not the same as Bluetooth tethering; it is an authenticated VPN route and may be battery-intensive.
 - Sending a phone's cellular uplink back to the home router is a different topology: the phone must establish an outbound VPN tunnel to home, and the home router must route/NAT selected clients through that tunnel. Android tethering/VPN-sharing behavior and carrier policy can prevent this. Do not assume ordinary Tailscale connectivity automatically makes the phone a router.
 - A cloud relay may broker authenticated control traffic or provide a rendezvous point. It is not automatically a general-purpose internet gateway; user traffic needs explicit routing, bandwidth policy, and provider authorization.
 
@@ -48,8 +49,9 @@ Provide a sovereign, multi-device communications fabric connecting home infrastr
 
 - Use supported OpenWrt interfaces and explicit firewall zones for LAN, WAN, VPN, and any tethered uplink.
 - For Wi-Fi extension, choose a supported 802.11s mesh, WDS, or routed relay mode based on the exact radio/driver. A "ping-pong beacon" is a discovery/measurement concept, not a replacement for a routed backhaul.
-- Bluetooth PAN can provide a low-bandwidth point-to-point link when both endpoints support the required profile. It is not a transparent Wi-Fi extender and does not itself create an Ethernet bridge.
-- Prefer USB tethering or a supported WAN interface when available; verify router USB-host capability, phone tethering support, Android VPN-sharing behavior, and OpenWrt packages before selecting hardware.
+- Bluetooth PAN can provide a low-bandwidth point-to-point link when both endpoints support the required profile. It is not a transparent Wi-Fi extender and does not itself create an Ethernet bridge. The R6080 has no USB port, so do not design a direct USB tether path through that router.
+- Hardware constraint for the planned NETGEAR R6080: the OpenWrt device page lists no USB port, 8 MiB flash, 64 MiB RAM, and a 10/100 Ethernet switch. It cannot accept direct USB tether from the Samsung, and should not be assumed capable of hosting a heavy VPN/control-plane stack. Treat it as a basic AP/routed relay only after firmware and driver validation; place Tailscale/WireGuard and the NEXUS gateway on the home server instead.
+- For an away-from-home mobile uplink, Tailscale documents Android subnet-router and exit-node modes, but warns that mobile subnet routing can significantly affect battery life. An Android exit node can be an opt-in path for selected tailnet devices to use the phone's internet connection; verify Android routing/tether behavior and carrier policy before using it as the home's uplink.
 - Apply per-node bandwidth quotas, firewall policy, DNS policy, health checks, and route failover. Never bridge an untrusted discovered device into the LAN automatically.
 
 ## HTTPFS and remote file access
