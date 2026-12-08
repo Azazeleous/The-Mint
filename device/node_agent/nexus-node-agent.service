@@ -1,0 +1,22 @@
+[Unit]
+Description=NEXUS Device Node Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexus-node
+Group=nexus-node
+EnvironmentFile=/etc/nexus/node.env
+WorkingDirectory=/opt/nexus/The-Mint
+ExecStart=/usr/bin/python3 /opt/nexus/The-Mint/device/node_agent/nexus_node_agent.py --run --interval 60
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nexus-node
+
+[Install]
+WantedBy=multi-user.target
