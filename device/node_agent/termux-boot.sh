@@ -1,7 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+SCRIPT_PATH="$(readlink -f "$0")"
+REPO_ROOT="$(cd "$(dirname "$SCRIPT_PATH")/../.." && pwd)"
 ENV_FILE="$HOME/.config/nexus/node.env"
 LOG_DIR="$HOME/.nexus/logs"
 LOG_FILE="$LOG_DIR/node-agent.log"
