@@ -1,0 +1,29 @@
+name: NEXUS Device Node Agent CI
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "device/node_agent/**"
+      - "tests/test_nexus_node_agent.py"
+      - ".github/workflows/nexus-node-agent.yml"
+  push:
+    branches: ["feat/nexus-cryptic-mesh-v1"]
+    paths:
+      - "device/node_agent/**"
+      - "tests/test_nexus_node_agent.py"
+      - ".github/workflows/nexus-node-agent.yml"
+permissions:
+  contents: read
+jobs:
+  node-agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile node agent
+        run: python -m py_compile device/node_agent/nexus_node_agent.py tests/test_nexus_node_agent.py
+      - name: Run node agent contract tests
+        run: python -m unittest discover -s tests -p "test_nexus_node_agent.py" -v
