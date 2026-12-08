@@ -107,7 +107,7 @@ The API response contains:
 - append-only ledger and replay-verifier availability;
 - ADAM gate and current stage.
 
-Unknown values remain `UNKNOWN` / `UNAVAILABLE`. The API is read-only, HTTPS outside localhost, credential-free from the browser, and excludes secrets/private wallet material. The endpoint is a contract until a real service implements and exposes it.
+Unknown values remain `UNKNOWN` / `UNAVAILABLE`. The API is read-only, HTTPS outside localhost, credential-free from the browser, and excludes secrets/private wallet material. The endpoint is implemented in the CRYPTIC Neutronality PR #57 branch as a local-ledger-only projection. It truthfully reports DEGRADED/YELLOW, no registered mining profiles, mint disabled, and replay verification unavailable. It is not yet merged or deployed, and does not represent remote cross-repository connectivity.
 
 ## 9. Production gates
 
