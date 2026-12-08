@@ -50,6 +50,10 @@ Never commit API tokens, private keys, seed phrases, passwords, device credentia
 Production-gate adapters are available for signed GOD decisions, independent HTTPS sequence anchoring, separate GAIA-JUSTICE policy/evidence providers, and mTLS remote Ed25519 signing. These are deployable integration clients; no live authority or production service is implied. See docs/PRODUCTION_GATES_RUNBOOK.md for the five external activation gates and required evidence. The public [machackabook/G.O.D. integration contract](https://github.com/machackabook/G.O.D./blob/main/docs/CRYPTIC-PRODUCTION-GATE-INTEGRATION.md) documents the browser-capability boundary; that repository is not the authoritative GOD policy service and does not grant `gcf.consensus.propose`.
 
 
+## Unified Mesh Integration
+
+See [NEXUS × CRYPTIC × NCSV × MINT Mesh Integration v1](docs/NEXUS_CRYPTIC_NCSV_MINT_MESH_V1.md) for the shared job, receipt, accessibility, provenance, and mint authorization contract.
+
 ## Universal Mining
 
 This repository now carries the CRYPTIC six-domain, bounded read-only discovery engine. It coordinates knowledge, repository, data, digital-asset, computational, and infrastructure adapters; preserves duplicate observations; hashes correlation edges; and uses an injected receipt sink for durable evidence. See `docs/UNIVERSAL_MINING_ENGINE_V1.md` and `configs/universal-mining-manifest.json`. Live adapters remain opt-in and must be independently verified.
