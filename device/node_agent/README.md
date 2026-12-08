@@ -1,6 +1,6 @@
 # NEXUS Device Node Agent
 
-A small Python 3.10+ standard-library agent for explicit enrollment and signed device heartbeats.
+A small Python 3.10+ standard-library worker agent for signed device heartbeats. Enrollment is a separate gateway-only operation.
 
 ## Trust model
 
@@ -21,15 +21,16 @@ Set these environment variables:
 - `NEXUS_REPOSITORY`: optional `owner/repository` label for the checked-out project. Default: `Azazeleous/The-Mint`.
 - `NEXUS_SOFTWARE_REVISION`: optional explicit commit hash override; otherwise the agent reads the local Git HEAD.
 
-## Run
+## Enroll from the gateway
 
-```bash
-python device/node_agent/nexus_node_agent.py --enroll
-python device/node_agent/nexus_node_agent.py --once
-python device/node_agent/nexus_node_agent.py --run --interval 60
-```
+Run CRYPTIC's gateway-only integrations/neutronality/enroll_node.py CLI on the NEXUS gateway. It reads the protected local data/api.token file and writes a one-time per-device credential to a mode-0600 file. Transfer that file to the target device through a trusted local channel, then inject the token into the device OS secret store. Never copy the gateway admin token to a worker.
 
-Enrollment prints a one-time credential to the terminal. Capture it securely, then clear the admin token. The agent reports only device name, OS/platform, architecture, agent version, declared capability labels, and coarse health. It does not collect GPS, Bluetooth identifiers/RSSI, MAC addresses, IP addresses, microphone, camera, contacts, or user activity.
+## Run on the device
+
+    python device/node_agent/nexus_node_agent.py --once
+    python device/node_agent/nexus_node_agent.py --run --interval 60
+
+The worker agent cannot enroll devices and never accepts the mesh admin bearer token. It reports only device name, OS/platform, architecture, agent version, declared capability labels, repository slug, checked-out commit, and coarse health. It does not collect GPS, Bluetooth identifiers/RSSI, MAC addresses, IP addresses, microphone, camera, contacts, or user activity.
 
 ## Network and location extensions
 
