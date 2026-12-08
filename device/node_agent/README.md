@@ -7,7 +7,7 @@ A small Python 3.10+ standard-library agent for explicit enrollment and signed d
 - GitHub authentication authorizes repository access and release provenance; it is **not** a device credential.
 - An operator with the local mesh admin bearer token explicitly enrolls a device once.
 - The server returns a per-device credential exactly once. Store it in the device OS secret store or a protected environment injection; never commit it, put it in a repository, or share it across nodes.
-- The node sends HMAC-SHA256 signed heartbeats with timestamp and single-use nonce. The server rejects stale timestamps, replayed nonces, unknown devices, and revoked devices.
+- The node sends HMAC-SHA256 signed heartbeats with timestamp and single-use nonce. The server rejects stale timestamps, replayed nonces, unknown devices, and revoked devices. Each heartbeat also reports the repository slug and checked-out Git commit (or `unknown`); after a `git pull`, the next heartbeat detects the revision change and appends a `mesh.node.software_revision_changed` alert.
 - Discovery never enrolls or authorizes a device. Downloading or cloning this repository does not silently join the cluster.
 
 ## Configure
@@ -19,6 +19,8 @@ Set these environment variables:
 - `NEXUS_MESH_ADMIN_TOKEN`: only for the one-time enrollment command; remove it after enrollment.
 - `NEXUS_NODE_TOKEN`: per-device credential returned by enrollment, supplied from the OS secret store.
 - `NEXUS_NODE_CAPABILITIES`: optional comma-separated capability declarations. Capabilities are labels, not permission grants.
+- `NEXUS_REPOSITORY`: optional `owner/repository` label for the checked-out project. Default: `Azazeleous/The-Mint`.
+- `NEXUS_SOFTWARE_REVISION`: optional explicit commit hash override; otherwise the agent reads the local Git HEAD.
 
 ## Run
 
