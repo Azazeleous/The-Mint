@@ -25,5 +25,7 @@ jobs:
           python-version: "3.12"
       - name: Compile node agent
         run: python -m py_compile device/node_agent/nexus_node_agent.py tests/test_nexus_node_agent.py
+      - name: Validate Termux boot launcher syntax
+        run: bash -n device/node_agent/termux-boot.sh
       - name: Run node agent contract tests
         run: python -m unittest discover -s tests -p "test_nexus_node_agent.py" -v
