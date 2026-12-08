@@ -9,7 +9,9 @@ import os
 import platform
 import secrets
 import signal
+import subprocess
 import sys
+from pathlib import Path
 import time
 import urllib.error
 import urllib.request
@@ -30,6 +32,21 @@ def validate_base_url(value: str) -> str:
         raise ValueError("invalid NEXUS_MESH_URL")
     return value.rstrip("/")
 
+def current_software_revision() -> str:
+    configured = os.environ.get("NEXUS_SOFTWARE_REVISION", "").strip()
+    if configured:
+        return configured[:64]
+    repository_root = Path(__file__).resolve().parents[2]
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repository_root), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True, timeout=2,
+        )
+        revision = result.stdout.strip()
+        return revision if 7 <= len(revision) <= 64 else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
 def device_metadata() -> dict[str, Any]:
     caps = [x.strip() for x in os.environ.get("NEXUS_NODE_CAPABILITIES", "mesh.heartbeat").split(",") if x.strip()]
     return {
@@ -37,6 +54,8 @@ def device_metadata() -> dict[str, Any]:
         "platform": sys.platform[:40],
         "architecture": platform.machine()[:32],
         "agent_version": AGENT_VERSION,
+        "repository": os.environ.get("NEXUS_REPOSITORY", "Azazeleous/The-Mint")[:120],
+        "software_revision": current_software_revision(),
         "capabilities": sorted(set(caps))[:32],
         "health": "OK",
     }
