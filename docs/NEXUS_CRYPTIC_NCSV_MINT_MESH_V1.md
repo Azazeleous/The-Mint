@@ -143,3 +143,8 @@ The local Neutronality event runtime adds metadata-only event types for mining j
 ## 12. Promotion state
 
 All listed handoffs remain review artifacts until their PRs are merged and each repository's CI and integration checks pass. The mesh inventory is explicitly `DECLARED_ONLY_NOT_LIVE_NETWORK`. A PR being open, a manifest entry existing, or an event being accepted into the local ledger does not prove remote connectivity, chain acceptance, mint finality, or production readiness.
+
+
+### NCSV-1.6 execution bounds
+
+The reference implementation caps each scan call at 1,000,000 candidates and resumes through validated checkpoints. A lane's next nonce is explicitly null when its finite lane interval is exhausted. The receipt verifier checks lane bounds, job/header identity, target, cursor fields, and the complete replayed hit set. Worker identity, signed receipt lineage, durable append, and upstream node acceptance remain separate production requirements.
