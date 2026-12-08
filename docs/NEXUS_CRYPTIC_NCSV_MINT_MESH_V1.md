@@ -123,3 +123,23 @@ Unknown values remain `UNKNOWN` / `UNAVAILABLE`. The API is read-only, HTTPS out
 ## 10. Non-goals
 
 This mesh does not reverse cryptographic hashes, predict a winning nonce, bypass proof-of-work, automatically unlock dormant wallets, or guarantee rewards or asset value. It coordinates bounded authorized work and preserves independently verifiable evidence.
+
+
+## 11. Satellite repository adapters
+
+The mesh inventory declares these roles and PR handoffs; it does not claim they are merged or live-connected:
+
+| Repository | Mesh role | Handoff |
+|---|---|---|
+| `Azazeleous/CRYPTIC` | Bitcoin Core solo mining, SHA-256d scanner, multi-engine replication, mining presets, and Neutronality event runtime | [Solo miner #68](https://github.com/Azazeleous/CRYPTIC/pull/68), [presets #64](https://github.com/Azazeleous/CRYPTIC/pull/64), [power admission #65](https://github.com/Azazeleous/CRYPTIC/pull/65), [multi-engine #66](https://github.com/Azazeleous/CRYPTIC/pull/66), [mesh #57](https://github.com/Azazeleous/CRYPTIC/pull/57) |
+| `machackabook/Acessibilities-Read-Screens` | Accessible operator view and NCSV-1.6 reference client | [PR #1](https://github.com/machackabook/Acessibilities-Read-Screens/pull/1) |
+| `Azazeleous/Defi-` | Read-only EVM asset observation | [PR #4](https://github.com/Azazeleous/Defi-/pull/4) |
+| `Azazeleous/CVC` | Hash/Merkle verification evidence; known-input FNV state reversal only | [PR #1](https://github.com/Azazeleous/CVC/pull/1) |
+| `Azazeleous/The-Golden-Atlas-Forge` | Archive/source discovery, repair proposals, and validation evidence | [PR #6](https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/6) |
+| `machackabook/A-Space-Above-Clouds`, `Sovereign-Operating-System`, `The-Pearl-of-The-Oasis`, `The-Updated-Pearl` | Mining-correlated app, repair/hash boundary, and SHA-256d profile adapters | [A-Space #2](https://github.com/machackabook/A-Space-Above-Clouds/pull/2), [Sovereign #7](https://github.com/machackabook/Sovereign-Operating-System/pull/7), [Pearl #2](https://github.com/machackabook/The-Pearl-of-The-Oasis/pull/2), [Updated Pearl #1](https://github.com/machackabook/The-Updated-Pearl/pull/1) |
+
+The local Neutronality event runtime adds metadata-only event types for mining job observations, computed receipts, replay claims, upstream acceptance observations, asset observations, mint proposals and decisions, chain confirmation observations, accessibility status, repair evidence, and cryptographic verification. Event allowlisting is not proof of truth: each producer remains responsible for authorization, signatures, and independent verification.
+
+## 12. Promotion state
+
+All listed handoffs remain review artifacts until their PRs are merged and each repository's CI and integration checks pass. The mesh inventory is explicitly `DECLARED_ONLY_NOT_LIVE_NETWORK`. A PR being open, a manifest entry existing, or an event being accepted into the local ledger does not prove remote connectivity, chain acceptance, mint finality, or production readiness.
