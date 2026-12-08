@@ -80,15 +80,6 @@ def request_json(url: str, payload: dict[str, Any], headers: dict[str, str], tim
         detail = exc.read(2048).decode("utf-8", "replace")
         raise RuntimeError(f"mesh HTTP {exc.code}: {detail}") from exc
 
-def enroll(base_url: str, node_id: str, admin_token: str) -> dict[str, Any]:
-    if not admin_token:
-        raise ValueError("NEXUS_MESH_ADMIN_TOKEN is required for explicit enrollment")
-    return request_json(
-        base_url + "/v1/nodes/enroll",
-        {"node_id": node_id, "metadata": device_metadata()},
-        {"Authorization": "Bearer " + admin_token},
-    )
-
 def heartbeat_signature(token: str, timestamp: str, nonce: str, payload: dict[str, Any]) -> str:
     message = timestamp.encode("ascii") + b"\n" + nonce.encode("ascii") + b"\n" + canonical(payload)
     return hmac.new(token.encode("utf-8"), message, hashlib.sha256).hexdigest()
@@ -113,7 +104,6 @@ def send_heartbeat(base_url: str, node_id: str, token: str, payload: dict[str, A
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="NEXUS local-first device node agent")
-    parser.add_argument("--enroll", action="store_true", help="request an operator-authorized one-time node credential")
     parser.add_argument("--once", action="store_true", help="send one signed heartbeat")
     parser.add_argument("--run", action="store_true", help="send periodic signed heartbeats")
     parser.add_argument("--interval", type=int, default=60)
@@ -121,11 +111,6 @@ def main() -> int:
     try:
         base = validate_base_url(os.environ.get("NEXUS_MESH_URL", ""))
         node_id = os.environ.get("NEXUS_NODE_ID", "")
-        if args.enroll:
-            result = enroll(base, node_id, os.environ.get("NEXUS_MESH_ADMIN_TOKEN", ""))
-            # This is the one-time credential handoff; do not write it to logs or a repository.
-            print(json.dumps(result, separators=(",", ":")))
-            return 0
         if args.once:
             print(json.dumps(send_heartbeat(base, node_id, os.environ.get("NEXUS_NODE_TOKEN", "")), separators=(",", ":")))
             return 0
