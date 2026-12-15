@@ -14,20 +14,24 @@ __path__ = extend_path(__path__, __name__)
 
 from .exceptions import (
     AlreadyFinalized,
+    AlreadyUpdated,
     InternalError,
     InvalidKey,
     InvalidSignature,
     InvalidTag,
+    NotYetFinalized,
     NotYetValid,
     UnsupportedAlgorithm,
 )
 
 __all__ = [
     "AlreadyFinalized",
+    "AlreadyUpdated",
     "InternalError",
     "InvalidKey",
     "InvalidSignature",
     "InvalidTag",
+    "NotYetFinalized",
     "NotYetValid",
     "UnsupportedAlgorithm",
 ]
