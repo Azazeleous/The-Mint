@@ -2,6 +2,11 @@
 from __future__ import annotations
 
 import hashlib
+from abc import ABCMeta
+
+
+class HashContext(metaclass=ABCMeta):
+    """Interface for streaming hash contexts."""
 
 
 class HashAlgorithm:
@@ -126,7 +131,7 @@ class SHA3_512(HashAlgorithm):
     digest_size = 64
 
 
-class Hash:
+class Hash(HashContext):
     """Streaming hash helper compatible with cryptography.hazmat.primitives.hashes.Hash."""
 
     def __init__(self, algorithm: HashAlgorithm):
