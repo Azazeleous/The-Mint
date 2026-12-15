@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives._serialization import (
 )
 
 ED25519_PKCS8_PREFIX = bytes.fromhex("302e020100300506032b657004220420")
+ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 
 
 def _wrap_pem(der: bytes, label: str) -> bytes:
