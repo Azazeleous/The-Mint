@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 from cryptography.hazmat.primitives._serialization import (
     BestAvailableEncryption,
+    _KeySerializationEncryption,
     Encoding,
     KeySerializationEncryption,
     NoEncryption,
