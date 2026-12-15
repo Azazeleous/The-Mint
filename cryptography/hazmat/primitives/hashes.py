@@ -16,6 +16,66 @@ class HashAlgorithm:
         return self._new_hasher().block_size
 
 
+class ExtendableOutputFunction:
+    """Marker interface for extendable-output hash algorithms."""
+
+
+class SHAKE128(HashAlgorithm, ExtendableOutputFunction):
+    name = "shake128"
+    block_size = None
+
+    def __init__(self, digest_size: int):
+        if not isinstance(digest_size, int) or digest_size < 1:
+            raise ValueError("digest_size must be a positive integer")
+        self.digest_size = digest_size
+
+    def _new_hasher(self):
+        return hashlib.shake_128()
+
+
+class SHAKE256(HashAlgorithm, ExtendableOutputFunction):
+    name = "shake256"
+    block_size = None
+
+    def __init__(self, digest_size: int):
+        if not isinstance(digest_size, int) or digest_size < 1:
+            raise ValueError("digest_size must be a positive integer")
+        self.digest_size = digest_size
+
+    def _new_hasher(self):
+        return hashlib.shake_256()
+
+
+class BLAKE2b(HashAlgorithm):
+    name = "blake2b"
+    digest_size = 64
+    block_size = 128
+
+
+class BLAKE2s(HashAlgorithm):
+    name = "blake2s"
+    digest_size = 32
+    block_size = 64
+
+
+class SHA512_224(HashAlgorithm):
+    name = "sha512_224"
+    digest_size = 28
+    block_size = 128
+
+
+class SHA512_256(HashAlgorithm):
+    name = "sha512_256"
+    digest_size = 32
+    block_size = 128
+
+
+class SM3(HashAlgorithm):
+    name = "sm3"
+    digest_size = 32
+    block_size = 64
+
+
 class MD5(HashAlgorithm):
     name = "md5"
     digest_size = 16
@@ -76,5 +136,7 @@ class Hash:
     def update(self, data: bytes) -> None:
         self._ctx.update(data)
 
-    def finalize(self) -> bytes:
+    def finalize(self, length: int | None = None) -> bytes:
+        if isinstance(self.algorithm, ExtendableOutputFunction):
+            return self._ctx.digest(length or self.algorithm.digest_size)
         return self._ctx.digest()
