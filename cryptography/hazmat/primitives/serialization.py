@@ -2,38 +2,16 @@
 from __future__ import annotations
 
 import base64
-from enum import Enum
+from cryptography.hazmat.primitives._serialization import (
+    BestAvailableEncryption,
+    Encoding,
+    KeySerializationEncryption,
+    NoEncryption,
+    ParameterFormat,
+    PrivateFormat,
+    PublicFormat,
+)
 
-
-class Encoding(Enum):
-    PEM = "PEM"
-    DER = "DER"
-    Raw = "Raw"
-    OpenSSH = "OpenSSH"
-
-
-class PublicFormat(Enum):
-    SubjectPublicKeyInfo = "SubjectPublicKeyInfo"
-    Raw = "Raw"
-    OpenSSH = "OpenSSH"
-
-
-class PrivateFormat(Enum):
-    PKCS8 = "PKCS8"
-    Raw = "Raw"
-    TraditionalOpenSSL = "TraditionalOpenSSL"
-
-
-class KeySerializationEncryption:
-    pass
-
-
-class NoEncryption(KeySerializationEncryption):
-    pass
-
-
-# RFC 8410 Ed25519 ASN.1 DER prefixes
-ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 ED25519_PKCS8_PREFIX = bytes.fromhex("302e020100300506032b657004220420")
 
 
